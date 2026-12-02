@@ -1,0 +1,62 @@
+final class XDep\ChatBundle\XDepChatBundle extends Symfony\Component\HttpKernel\Bundle\AbstractBundle
+    const STORE_CONFLICT = "x-dep/chat-bundle хранит переписку сам (xdep_chat.messages: true): уберите xdep_ai.conversation_store."
+    const STORE_MISSING = "xdep_chat.messages: false: укажите своё хранилище в xdep_ai.conversation_store."
+    function configure(Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator $definition): void
+    function loadExtension(array $config, Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator $container, Symfony\Component\DependencyInjection\ContainerBuilder $builder): void
+    function prependExtension(Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator $container, Symfony\Component\DependencyInjection\ContainerBuilder $builder): void
+final readonly class XDep\ChatBundle\Chat
+    function acceptedPhotos(string $conversationId): array
+    function claim(string $conversationId, string $owner): bool
+    function conversationsOf(string $owner): array
+    function exists(string $conversationId): bool
+    function forget(string $conversationId): bool
+    function forgetOwner(string $owner): int
+    function messages(string $conversationId): array
+    function reply(string $conversationId, string $skillKey, string $userText, array $photoIds = [], ?XDep\AiBundle\Turn\Subject $subject = null, ?XDep\AiBundle\Turn\TurnListener $listener = null, ?string $requestedTool = null): XDep\AiBundle\Conversation\Reply
+    function staffSaid(string $conversationId, string $text, string $who = "Сотрудник"): void
+    function start(?string $owner = null): string
+final readonly class XDep\ChatBundle\PhotoStore
+    function accept(string $conversationId, string $bytes): XDep\ChatBundle\StoredPhoto
+    function delete(string $conversationId, string $id): bool
+    function images(string $conversationId, array $ids): array
+    function read(string $conversationId, string $id): string
+final readonly class XDep\ChatBundle\ConversationInfo
+    readonly string $id
+    readonly ?string $owner
+    readonly DateTimeImmutable $createdAt
+    readonly DateTimeImmutable $lastActivityAt
+    function __construct(string $id, ?string $owner, DateTimeImmutable $createdAt, DateTimeImmutable $lastActivityAt)
+final readonly class XDep\ChatBundle\StoredPhoto
+    readonly string $id
+    readonly string $conversationId
+    readonly int $width
+    readonly int $height
+    readonly int $bytes
+    readonly DateTimeImmutable $createdAt
+    function __construct(string $id, string $conversationId, int $width, int $height, int $bytes, DateTimeImmutable $createdAt)
+final class XDep\ChatBundle\PhotoRejected extends RuntimeException
+    const TOO_BIG = "too_big"
+    const NOT_IMAGE = "not_image"
+    const TOO_MANY_PIXELS = "too_many_pixels"
+    const QUOTA = "quota"
+    const DECODE_FAILED = "decode_failed"
+    readonly string $reason
+    function __construct(string $reason)
+    function text(): string
+final class XDep\ChatBundle\PhotoNotFound extends RuntimeException
+    function __construct()
+final class XDep\ChatBundle\ConversationNotFound extends RuntimeException
+    function __construct()
+
+# Конфигурация xdep_chat
+xdep_chat: ArrayNode
+xdep_chat.retention_days: IntegerNode (required)
+xdep_chat.storage_dir: ScalarNode (required)
+xdep_chat.messages: BooleanNode (default true)
+xdep_chat.photos: ArrayNode
+xdep_chat.photos.max_upload_bytes: IntegerNode (default 15728640)
+xdep_chat.photos.max_pixels: IntegerNode (default 16000000)
+xdep_chat.photos.max_side: IntegerNode (default 1568)
+xdep_chat.photos.jpeg_quality: IntegerNode (default 85)
+xdep_chat.photos.per_owner_day: IntegerNode (default 50)
+xdep_chat.photos.max_total_bytes: IntegerNode (default 5368709120)

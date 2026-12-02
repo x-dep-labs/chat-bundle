@@ -1,0 +1,12 @@
+# Публичный контракт x-dep/chat-bundle: типы, на которые опирается проект. Всё остальное внутреннее
+# и меняется без смены старшей цифры версии. Сигнатуры перечисленных типов — в contract.txt.
+# Принципы 5 и 6: docs/bundle-development.md в x-dep/ai-bundle.
+
+XDep\ChatBundle\XDepChatBundle
+XDep\ChatBundle\Chat
+XDep\ChatBundle\PhotoStore
+XDep\ChatBundle\ConversationInfo
+XDep\ChatBundle\StoredPhoto
+XDep\ChatBundle\PhotoRejected
+XDep\ChatBundle\PhotoNotFound
+XDep\ChatBundle\ConversationNotFound
