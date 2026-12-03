@@ -521,7 +521,8 @@ Id перенесённых диалогов задавал проект, и о�
 php bin/console lint:container
 php bin/console debug:config xdep_chat
 php bin/console doctrine:migrations:status
-php bin/console xdep:chat:purge
 ```
 
 После первой загрузки фото в `storage_dir` появляется каталог с именем из 64 шестнадцатеричных знаков, права `drwx------`, внутри файл `<uuid>.jpg` с правами `-rw-------`.
+
+Для пробного запуска `php bin/console xdep:chat:purge` используйте отдельную копию базы и `storage_dir`. Команда удаляет просроченные диалоги и оставшиеся без связей данные и файлы.

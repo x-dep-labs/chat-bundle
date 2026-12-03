@@ -54,6 +54,7 @@ Controller templates (upload with rate limits, streaming reply, photo display) a
 
 | Document | Contents |
 | --- | --- |
+| [docs/development.md](docs/development.md) | Bundle and application responsibilities, access, data lifecycle and storage compatibility |
 | [docs/install.md](docs/install.md) | Installation, configuration, controller templates, CRM mode, moving from ai-bundle storage |
 | [docs/guarantees.md](docs/guarantees.md) | What the bundle guarantees about photos, deletion and access, and what it does not |
 | [UPGRADE.md](UPGRADE.md) | Public contract, compatibility with `x-dep/ai-bundle`, upgrading |
